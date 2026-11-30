@@ -35,15 +35,6 @@ async function buat(input) {
   return dalamTransaksi(async (conn) => {
     const tarifPerKg = await ambilTarif(input.zona, conn);
     const { ongkir } = hitungOngkir({ ...input, tarifPerKg });
-    
-    // ==========================================
-    // SIMULASI UJI GAGAL-PULIH (GAGAL)
-    // Ubah / set environment variable SIMULASI_GAGAL=true untuk menguji kegagalan aturan bisnis,
-    // atau biarkan false untuk berjalan normal.
-    // ==========================================
-    if (process.env.SIMULASI_GAGAL === 'true') {
-      throw new HttpError(422, 'Simulasi Gagal: Aturan bisnis pengiriman ditolak secara sengaja');
-    }
 
     // Nomor urut per tanggal, aman dari balapan karena baris counter terkunci di transaksi ini.
     const tanggal = tanggalWIB();
