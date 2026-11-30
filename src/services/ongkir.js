@@ -3,7 +3,7 @@ function beratVolumetrik(p, l, t) {
 }
 
 function beratDihitung({ berat, p = 0, l = 0, t = 0 }) {
-  return Math.ceil(Math.max(berat, beratVolumetrik(p, l, t)));
+  return Math.round(Math.max(berat, beratVolumetrik(p, l, t)));
 }
 
 function hitungOngkir({ berat, p = 0, l = 0, t = 0, tarifPerKg }) {
