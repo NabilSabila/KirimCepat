@@ -1,7 +1,7 @@
 const app = require('./app');
 const { migrate } = require('./migrate');
 
-const PORT = process.env.APP_PORT || 8000;
+const PORT = process.env.PORT || process.env.APP_PORT || 8000;
 
 migrate()
   .then(() => {
